@@ -21,13 +21,13 @@ export const CLAUDE_MODELS: ModelInfo[] = [
 
 export const CODEX_MODELS: ModelInfo[] = [
     { id: 'default', label: 'GPT 4.x (Default)', description: 'Default GPT-4 model' },
-    { id: 'gpt-5-codex-high', label: 'GPT 4.x High', description: 'High capability GPT-4 model' },
-    { id: 'gpt-5-codex-medium', label: 'GPT 4.x Medium', description: 'Medium capability GPT-4 model' },
-    { id: 'gpt-5-codex-low', label: 'GPT 4.x Low', description: 'Low capability GPT-4 model' },
+    { id: 'gpt-5-codex-high', label: 'GPT 4.x High (Codex)', description: 'High capability GPT-4 Codex model' },
+    { id: 'gpt-5-codex-medium', label: 'GPT 4.x Medium (Codex)', description: 'Medium capability GPT-4 Codex model' },
+    { id: 'gpt-5-codex-low', label: 'GPT 4.x Low (Codex)', description: 'Low capability GPT-4 Codex model' },
     { id: 'gpt-5-minimal', label: 'GPT 4.x Minimal', description: 'Minimal GPT-4 model' },
-    { id: 'gpt-5-low', label: 'GPT 4.x Low', description: 'Low GPT-4 model' },
-    { id: 'gpt-5-medium', label: 'GPT 4.x Medium', description: 'Medium GPT-4 model' },
-    { id: 'gpt-5-high', label: 'GPT 4.x High', description: 'High GPT-4 model' },
+    { id: 'gpt-5-low', label: 'GPT 4.x Low (Standard)', description: 'Low capability GPT-4 standard model' },
+    { id: 'gpt-5-medium', label: 'GPT 4.x Medium (Standard)', description: 'Medium capability GPT-4 standard model' },
+    { id: 'gpt-5-high', label: 'GPT 4.x High (Standard)', description: 'High capability GPT-4 standard model' },
 ];
 
 export const GEMINI_MODELS: ModelInfo[] = [

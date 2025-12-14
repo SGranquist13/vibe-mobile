@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { Platform, ScrollView, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
 import { Item } from '@/components/Item';
 import { ItemGroup } from '@/components/ItemGroup';
 import { ItemList } from '@/components/ItemList';
@@ -8,9 +7,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useUnistyles } from 'react-native-unistyles';
 import { t } from '@/text';
 
-export default function CcrSetupScreen() {
+function CcrSetupScreen() {
     const { theme } = useUnistyles();
-    const router = useRouter();
 
     return (
         <ScrollView style={{ flex: 1, backgroundColor: theme.colors.groupped.background }}>
@@ -270,3 +268,5 @@ vibe router status`}
         </ScrollView>
     );
 }
+
+export default React.memo(CcrSetupScreen);

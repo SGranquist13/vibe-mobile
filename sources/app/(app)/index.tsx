@@ -12,6 +12,7 @@ import { useIsLandscape } from "@/utils/responsive";
 import { Typography } from "@/constants/Typography";
 import { trackAccountCreated, trackAccountRestored } from '@/track';
 import { HomeHeaderNotAuth } from "@/components/HomeHeader";
+import { TerminalGraphic } from "@/components/TerminalGraphic";
 import { MainView } from "@/components/MainView";
 import { t } from '@/text';
 
@@ -51,7 +52,9 @@ function NotAuthenticated() {
 
     const portraitLayout = (
         <View style={styles.portraitContainer}>
-            <Text style={styles.logoText}>VOTG</Text>
+            <View style={{ transform: [{ scale: 1.5 }], marginBottom: 40 }}>
+                <TerminalGraphic />
+            </View>
             <Text style={styles.title}>
                 {t('welcome.title')}
             </Text>
@@ -62,7 +65,7 @@ function NotAuthenticated() {
                 <>
                     <View style={styles.buttonContainer}>
                         <RoundButton
-                            title={t('welcome.loginWithMobileApp')}
+                            title={`📱 ${t('welcome.loginWithMobileApp')}`}
                             onPress={() => {
                                 trackAccountRestored();
                                 router.push('/restore');
@@ -72,7 +75,7 @@ function NotAuthenticated() {
                     <View style={styles.buttonContainerSecondary}>
                         <RoundButton
                             size="normal"
-                            title={t('welcome.createAccount')}
+                            title={`✨ ${t('welcome.createAccount')}`}
                             action={createAccount}
                             display="inverted"
                         />
@@ -82,14 +85,14 @@ function NotAuthenticated() {
                 <>
                     <View style={styles.buttonContainer}>
                         <RoundButton
-                            title={t('welcome.createAccount')}
+                            title={`✨ ${t('welcome.createAccount')}`}
                             action={createAccount}
                         />
                     </View>
                     <View style={styles.buttonContainerSecondary}>
                         <RoundButton
                             size="normal"
-                            title={t('welcome.linkOrRestoreAccount')}
+                            title={`🔗 ${t('welcome.linkOrRestoreAccount')}`}
                             onPress={() => {
                                 trackAccountRestored();
                                 router.push('/restore');
@@ -106,7 +109,9 @@ function NotAuthenticated() {
         <View style={[styles.landscapeContainer, { paddingBottom: insets.bottom + 24 }]}>
             <View style={styles.landscapeInner}>
                 <View style={styles.landscapeLogoSection}>
-                    <Text style={styles.logoText}>VOTG</Text>
+                    <View style={{ transform: [{ scale: 1.5 }] }}>
+                        <TerminalGraphic />
+                    </View>
                 </View>
                 <View style={styles.landscapeContentSection}>
                     <Text style={styles.landscapeTitle}>
@@ -119,7 +124,7 @@ function NotAuthenticated() {
                         ? (<>
                             <View style={styles.landscapeButtonContainer}>
                                 <RoundButton
-                                    title={t('welcome.loginWithMobileApp')}
+                                    title={`📱 ${t('welcome.loginWithMobileApp')}`}
                                     onPress={() => {
                                         trackAccountRestored();
                                         router.push('/restore');
@@ -129,7 +134,7 @@ function NotAuthenticated() {
                             <View style={styles.landscapeButtonContainerSecondary}>
                                 <RoundButton
                                     size="normal"
-                                    title={t('welcome.createAccount')}
+                                    title={`✨ ${t('welcome.createAccount')}`}
                                     action={createAccount}
                                     display="inverted"
                                 />
@@ -138,14 +143,14 @@ function NotAuthenticated() {
                         : (<>
                             <View style={styles.landscapeButtonContainer}>
                                 <RoundButton
-                                    title={t('welcome.createAccount')}
+                                    title={`✨ ${t('welcome.createAccount')}`}
                                     action={createAccount}
                                 />
                             </View>
                             <View style={styles.landscapeButtonContainerSecondary}>
                                 <RoundButton
                                     size="normal"
-                                    title={t('welcome.linkOrRestoreAccount')}
+                                    title={`🔗 ${t('welcome.linkOrRestoreAccount')}`}
                                     onPress={() => {
                                         trackAccountRestored();
                                         router.push('/restore');
@@ -174,13 +179,6 @@ const styles = StyleSheet.create((theme) => ({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: theme.colors.groupped.background,
-    },
-    logoText: {
-        fontSize: 96,
-        ...Typography.logo(),
-        color: theme.colors.text,
-        textAlign: 'center',
-        marginBottom: 24,
     },
     title: {
         marginTop: 0,
