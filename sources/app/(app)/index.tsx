@@ -167,7 +167,6 @@ function NotAuthenticated() {
         </>
     )
 }
-
 const styles = StyleSheet.create((theme) => ({
     // NotAuthenticated styles
     portraitContainer: {

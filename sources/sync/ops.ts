@@ -127,6 +127,16 @@ interface SessionKillResponse {
     message: string;
 }
 
+// Set CCR mode operation types
+interface SessionSetCcrModeRequest {
+    mode: 'default' | 'enabled' | 'disabled';
+}
+
+interface SessionSetCcrModeResponse {
+    success: boolean;
+    error?: string;
+}
+
 // Response types for spawn session
 export type SpawnSessionResult =
     | { type: 'success'; sessionId: string }
@@ -499,6 +509,26 @@ export async function sessionKill(sessionId: string): Promise<SessionKillRespons
         return {
             success: false,
             message: error instanceof Error ? error.message : 'Unknown error'
+        };
+    }
+}
+
+/**
+ * Set CCR mode for the session
+ */
+export async function sessionSetCcrMode(sessionId: string, mode: 'default' | 'enabled' | 'disabled'): Promise<SessionSetCcrModeResponse> {
+    try {
+        const request: SessionSetCcrModeRequest = { mode };
+        const response = await apiSocket.sessionRPC<SessionSetCcrModeResponse, SessionSetCcrModeRequest>(
+            sessionId,
+            'setCcrMode',
+            request
+        );
+        return response;
+    } catch (error) {
+        return {
+            success: false,
+            error: error instanceof Error ? error.message : 'Unknown error'
         };
     }
 }

@@ -10,8 +10,10 @@ import { ItemList } from '@/components/ItemList';
 import { ItemGroup } from '@/components/ItemGroup';
 import { Item } from '@/components/Item';
 import { t } from '@/text';
+import { useUnistyles } from 'react-native-unistyles';
 
 export default function TerminalConnectScreen() {
+    const { theme } = useUnistyles();
     const router = useRouter();
     const [publicKey, setPublicKey] = useState<string | null>(null);
     const [hashProcessed, setHashProcessed] = useState(false);
@@ -77,7 +79,7 @@ export default function TerminalConnectScreen() {
                         <Text style={{ 
                             ...Typography.default(), 
                             fontSize: 14, 
-                            color: '#666', 
+                            color: theme.colors.textSecondary, 
                             textAlign: 'center',
                             lineHeight: 20 
                         }}>
@@ -99,7 +101,7 @@ export default function TerminalConnectScreen() {
                         paddingVertical: 32,
                         paddingHorizontal: 16
                     }}>
-                        <Text style={{ ...Typography.default(), color: '#666' }}>
+                        <Text style={{ ...Typography.default(), color: theme.colors.textSecondary }}>
                             {t('terminal.processingConnection')}
                         </Text>
                     </View>
@@ -136,7 +138,7 @@ export default function TerminalConnectScreen() {
                         <Text style={{ 
                             ...Typography.default(), 
                             fontSize: 14, 
-                            color: '#666', 
+                            color: theme.colors.textSecondary, 
                             textAlign: 'center',
                             lineHeight: 20 
                         }}>
@@ -158,12 +160,12 @@ export default function TerminalConnectScreen() {
                     paddingVertical: 24,
                     paddingHorizontal: 16
                 }}>
-                    <Ionicons 
-                        name="terminal-outline" 
-                        size={48} 
-                        color="#007AFF" 
-                        style={{ marginBottom: 16 }} 
-                    />
+                        <Ionicons 
+                            name="terminal-outline" 
+                            size={48} 
+                            color={theme.colors.brand.primary} 
+                            style={{ marginBottom: 16 }} 
+                        />
                     <Text style={{ 
                         ...Typography.default('semiBold'), 
                         fontSize: 20, 
@@ -175,7 +177,7 @@ export default function TerminalConnectScreen() {
                     <Text style={{ 
                         ...Typography.default(), 
                         fontSize: 14, 
-                        color: '#666', 
+                        color: theme.colors.textSecondary, 
                         textAlign: 'center',
                         lineHeight: 20 
                     }}>
@@ -189,13 +191,13 @@ export default function TerminalConnectScreen() {
                 <Item
                     title={t('terminal.publicKey')}
                     detail={`${publicKey.substring(0, 12)}...`}
-                    icon={<Ionicons name="key-outline" size={29} color="#007AFF" />}
+                    icon={<Ionicons name="key-outline" size={29} color={theme.colors.brand.primary} />}
                     showChevron={false}
                 />
                 <Item
                     title={t('terminal.encryption')}
                     detail={t('terminal.endToEndEncrypted')}
-                    icon={<Ionicons name="lock-closed-outline" size={29} color="#34C759" />}
+                    icon={<Ionicons name="lock-closed-outline" size={29} color={theme.colors.success} />}
                     showChevron={false}
                 />
             </ItemGroup>
@@ -235,7 +237,7 @@ export default function TerminalConnectScreen() {
                 <Item
                     title={t('terminal.clientSideProcessing')}
                     subtitle={t('terminal.linkProcessedLocally')}
-                    icon={<Ionicons name="shield-checkmark-outline" size={29} color="#34C759" />}
+                    icon={<Ionicons name="shield-checkmark-outline" size={29} color={theme.colors.success} />}
                     showChevron={false}
                 />
             </ItemGroup>

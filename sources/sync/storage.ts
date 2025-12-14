@@ -107,6 +107,7 @@ interface StorageState {
     updateSessionDraft: (sessionId: string, draft: string | null) => void;
     updateSessionPermissionMode: (sessionId: string, mode: 'default' | 'acceptEdits' | 'bypassPermissions' | 'plan' | 'read-only' | 'safe-yolo' | 'yolo') => void;
     updateSessionModelMode: (sessionId: string, mode: ModelMode) => void;
+    updateSessionCcrMode: (sessionId: string, mode: 'default' | 'enabled' | 'disabled') => void;
     // Artifact methods
     applyArtifacts: (artifacts: DecryptedArtifact[]) => void;
     addArtifact: (artifact: DecryptedArtifact) => void;
@@ -777,6 +778,25 @@ export const storage = create<StorageState>()((set, get) => {
             };
 
             // No need to rebuild sessionListViewData since model mode doesn't affect the list display
+            return {
+                ...state,
+                sessions: updatedSessions
+            };
+        }),
+        updateSessionCcrMode: (sessionId: string, mode: 'default' | 'enabled' | 'disabled') => set((state) => {
+            const session = state.sessions[sessionId];
+            if (!session) return state;
+
+            // Update the session with the new CCR mode
+            const updatedSessions = {
+                ...state.sessions,
+                [sessionId]: {
+                    ...session,
+                    ccrMode: mode === 'default' ? null : mode
+                }
+            };
+
+            // No need to rebuild sessionListViewData since CCR mode doesn't affect the list display
             return {
                 ...state,
                 sessions: updatedSessions

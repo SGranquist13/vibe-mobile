@@ -56,18 +56,18 @@ const stylesheet = StyleSheet.create((theme) => ({
     },
 }));
 
-const getProviderColor = (provider: ProviderType | 'all'): string => {
+const getProviderColor = (provider: ProviderType | 'all', theme: any): string => {
     switch (provider) {
         case 'claude':
-            return '#007AFF';
+            return theme.colors.brand.primary;
         case 'codex':
             return '#5856D6';
         case 'gemini':
-            return '#34C759';
+            return theme.colors.success;
         case 'cursor':
-            return '#FF9500';
+            return theme.colors.warning;
         default:
-            return '#8E8E93';
+            return theme.colors.textTertiary;
     }
 };
 
@@ -132,7 +132,7 @@ export const AgentList = React.memo(function AgentList({
         <ItemList>
             <ItemGroup title={t('providerSettings.agents')} elevated={false} headerStyle={{ paddingTop: Platform.select({ ios: 12, default: 8 }) }} containerStyle={{ borderRadius: Platform.select({ ios: 8, default: 10 }) }}>
                 {agents.map((agent) => {
-                    const providerColor = getProviderColor(agent.provider);
+                    const providerColor = getProviderColor(agent.provider, theme);
                     const providerIcon = getProviderIcon(agent.provider);
 
                     return (

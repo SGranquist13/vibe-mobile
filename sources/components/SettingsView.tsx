@@ -66,7 +66,7 @@ function ManualAuthModal({ onClose, onSubmit }: { onClose: () => void; onSubmit:
                     onPress={onClose}
                     style={{ paddingVertical: 8, paddingHorizontal: 16, marginRight: 8 }}
                 >
-                    <Text style={{ color: '#007AFF', fontSize: 16 }}>{t('common.cancel')}</Text>
+                    <Text style={{ color: theme.colors.textLink, fontSize: 16 }}>{t('common.cancel')}</Text>
                 </Pressable>
                 <Pressable
                     onPress={() => {
@@ -77,7 +77,7 @@ function ManualAuthModal({ onClose, onSubmit }: { onClose: () => void; onSubmit:
                     }}
                     style={{ paddingVertical: 8, paddingHorizontal: 16 }}
                 >
-                    <Text style={{ color: '#007AFF', fontSize: 16, fontWeight: '600' }}>
+                    <Text style={{ color: theme.colors.textLink, fontSize: 16, fontWeight: '600' }}>
                         {t('common.authenticate')}
                     </Text>
                 </Pressable>

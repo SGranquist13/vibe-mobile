@@ -115,7 +115,7 @@ export default function FilesScreen() {
                 statusIcon = "diff-removed";
                 break;
             case 'renamed':
-                statusColor = "#007AFF";
+                statusColor = theme.colors.brand.primary;
                 statusIcon = "arrow-right";
                 break;
             case 'untracked':

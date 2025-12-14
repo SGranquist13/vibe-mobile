@@ -21,24 +21,24 @@ export const ChatFooter = React.memo((props: ChatFooterProps) => {
         paddingHorizontal: 14,
         paddingVertical: 8,
         backgroundColor: theme.colors.box.warning.background,
-        borderRadius: 12,
+        borderRadius: 6,
         marginHorizontal: 20,
         marginTop: 6,
         ...Platform.select({
             ios: {
                 shadowColor: '#FF9500',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.15,
-                shadowRadius: 4,
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.08,
+                shadowRadius: 3,
             },
             android: {
-                elevation: 2,
+                elevation: 1,
             },
             default: {
                 shadowColor: '#FF9500',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.15,
-                shadowRadius: 4,
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.08,
+                shadowRadius: 3,
             },
         }),
     };
