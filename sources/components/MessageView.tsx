@@ -295,6 +295,7 @@ const styles = StyleSheet.create((theme) => ({
     ...Typography.default(),
     lineHeight: 24,
     letterSpacing: 0.15,
+    flexWrap: 'wrap',
   },
   userMessageFooter: {
     flexDirection: 'row',
@@ -318,11 +319,13 @@ const styles = StyleSheet.create((theme) => ({
     alignSelf: 'flex-start',
     width: '100%',
     maxWidth: '100%',
+    flexShrink: 1,
   },
   agentMessageBubbleWrapper: {
     alignItems: 'flex-start',
     width: '100%',
     maxWidth: '100%',
+    flexShrink: 1,
   },
   agentMessageBubble: {
     borderRadius: 6,
@@ -330,6 +333,7 @@ const styles = StyleSheet.create((theme) => ({
     width: '100%',
     maxWidth: layout.maxWidth,
     overflow: 'hidden',
+    flexShrink: 1,
     ...Platform.select({
       ios: {
         shadowColor: '#000000',
@@ -355,9 +359,11 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: 14,
     width: '100%',
     maxWidth: '100%',
+    flexShrink: 1,
     ...Typography.default(),
     lineHeight: 24,
     letterSpacing: 0.15,
+    flexWrap: 'wrap',
   },
   agentMessageFooter: {
     flexDirection: 'row',

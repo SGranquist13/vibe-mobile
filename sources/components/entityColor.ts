@@ -27,7 +27,7 @@ export function entityColor(id: string) {
         '#955cdb', // Purple
         '#40a920', // Green
         '#309eba', // Cyan
-        '#368ad1', // Blue
+        '#FFFFFF', // White (was Blue)
         '#c7508b', // Pink
         '#8b5a2b', // Brown
         '#2d8659', // Forest Green
@@ -38,8 +38,8 @@ export function entityColor(id: string) {
         '#ea580c', // Dark Orange
         '#dc2626', // Bright Red
         '#059669', // Emerald
-        '#7c3aed', // Purple Blue
-        '#0284c7', // Sky Blue
+        '#7c3aed', // Purple
+        '#FFFFFF', // White (was Sky Blue)
         '#e11d48', // Rose
         '#7c2d12', // Dark Brown
     ]

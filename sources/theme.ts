@@ -228,8 +228,8 @@ export const lightTheme = {
                 text: '#FFFFFF',
             },
             allowAll: {
-                background: '#007AFF',
-                text: '#FFFFFF',
+                background: '#FFFFFF',
+                text: '#212529',
             },
             inactive: {
                 background: '#E5E5EA',
@@ -327,15 +327,15 @@ export const darkTheme = {
         //
 
         brand: {
-            primary: '#5DC4DB',              // Lighter teal for dark mode
-            primaryDark: '#2BACCC',          // Main teal
-            primaryDarker: '#1A8AA8',        // Darker teal
-            primaryLight: '#8DD9EA',         // Light teal
-            primaryLighter: '#B3E5F0',       // Even lighter
-            primaryPale: '#2C4A52',          // Dark teal for backgrounds
-            primaryAlpha10: 'rgba(93, 196, 219, 0.1)',
-            primaryAlpha20: 'rgba(93, 196, 219, 0.2)',
-            primaryAlpha30: 'rgba(93, 196, 219, 0.3)',
+            primary: '#FFFFFF',              // White for dark mode
+            primaryDark: '#FFFFFF',          // White
+            primaryDarker: '#FFFFFF',        // White
+            primaryLight: '#FFFFFF',         // White
+            primaryLighter: '#FFFFFF',       // White
+            primaryPale: '#FFFFFF',          // White for backgrounds
+            primaryAlpha10: 'rgba(255, 255, 255, 0.1)',
+            primaryAlpha20: 'rgba(255, 255, 255, 0.2)',
+            primaryAlpha30: 'rgba(255, 255, 255, 0.3)',
         },
 
         //
@@ -346,7 +346,7 @@ export const darkTheme = {
         textDestructive: Platform.select({ ios: '#FF453A', default: '#F48FB1' }),
         textSecondary: '#adb5bd',            // Light gray from palette
         textTertiary: '#6c757d',             // Medium gray from palette
-        textLink: '#5DC4DB',                 // Lighter teal for visibility
+        textLink: '#FFFFFF',                 // White for visibility
         warningCritical: '#FF453A',
         warning: '#adb5bd',
         success: '#32D74B',
@@ -414,8 +414,8 @@ export const darkTheme = {
             default: '#495057',              // Medium dark gray from palette
             light: '#495057',                // Medium dark gray from palette
             dark: '#495057',                 // Medium dark gray from palette
-            accent: '#5DC4DB',               // Light teal for visibility
-            accentLight: '#8DD9EA',
+            accent: '#FFFFFF',               // White for visibility
+            accentLight: '#FFFFFF',
             success: '#32D74B',
             warning: '#FF9F0A',
             error: '#FF453A',
@@ -431,7 +431,7 @@ export const darkTheme = {
         },
         switch: {
             track: {
-                active: Platform.select({ ios: '#34C759', default: '#1976D2' }),
+                active: Platform.select({ ios: '#34C759', default: '#FFFFFF' }),
                 inactive: '#3a393f',
             },
             thumb: {
@@ -445,33 +445,33 @@ export const darkTheme = {
             sectionTitle: '#adb5bd',          // Light gray from palette
         },
         fab: {
-            background: '#5DC4DB',               // Light teal for dark mode
-            backgroundPressed: '#2BACCC',        // Main teal when pressed
-            backgroundHover: '#8DD9EA',          // Even lighter on hover
-            icon: '#000000',                     // Dark icon on teal
+            background: '#FFFFFF',               // White for dark mode
+            backgroundPressed: '#FFFFFF',        // White when pressed
+            backgroundHover: '#FFFFFF',          // White on hover
+            icon: '#000000',                     // Dark icon on white
         },
         radio: {
-            active: '#5DC4DB',                   // Teal
+            active: '#FFFFFF',                   // White
             inactive: '#48484A',
-            dot: '#5DC4DB',                      // Teal
+            dot: '#FFFFFF',                      // White
         },
         modal: {
             border: 'rgba(255, 255, 255, 0.1)'
         },
         button: {
             primary: {
-                background: '#5DC4DB',           // Light teal
-                backgroundPressed: '#2BACCC',    // Main teal
-                backgroundHover: '#8DD9EA',      // Lighter teal
-                tint: '#000000',                 // Dark text on teal
+                background: '#FFFFFF',           // White
+                backgroundPressed: '#FFFFFF',    // White
+                backgroundHover: '#FFFFFF',      // White
+                tint: '#000000',                 // Dark text on white
                 disabled: '#48484A',
             },
             secondary: {
                 background: 'transparent',
-                backgroundPressed: 'rgba(93, 196, 219, 0.2)',
-                backgroundHover: 'rgba(93, 196, 219, 0.1)',
-                tint: '#5DC4DB',                 // Teal text
-                border: '#5DC4DB',               // Teal border
+                backgroundPressed: 'rgba(255, 255, 255, 0.2)',
+                backgroundHover: 'rgba(255, 255, 255, 0.1)',
+                tint: '#FFFFFF',                 // White text
+                border: '#FFFFFF',               // White border
             },
             tertiary: {
                 background: '#2C4A52',           // Dark teal background
@@ -485,7 +485,7 @@ export const darkTheme = {
             text: '#f8f9fa',                      // Lightest from palette
             placeholder: '#adb5bd',                // Light gray from palette
             border: '#495057',                    // Medium dark gray from palette
-            borderFocused: '#5DC4DB',            // Teal when focused
+            borderFocused: '#FFFFFF',            // White when focused
             borderError: '#FF453A',
         },
 
@@ -495,7 +495,7 @@ export const darkTheme = {
 
         highlight: {
             teal: '#2C4A52',                     // Dark teal for backgrounds
-            tealStrong: '#5DC4DB',               // Strong teal
+            tealStrong: '#FFFFFF',               // White
             success: '#1A3A24',                  // Dark green
             warning: '#3A2A1A',                  // Dark orange
             error: '#3A1A1A',                    // Dark red
@@ -528,7 +528,7 @@ export const darkTheme = {
         // Permission mode colors
         permission: {
             default: '#8E8E93',
-            acceptEdits: '#0A84FF',
+            acceptEdits: '#FFFFFF',
             bypass: '#FF9F0A',
             plan: '#32D74B',
             readOnly: '#98989D',
@@ -547,8 +547,8 @@ export const darkTheme = {
                 text: '#FFFFFF',
             },
             allowAll: {
-                background: '#0A84FF',
-                text: '#FFFFFF',
+                background: '#FFFFFF',
+                text: '#212529',
             },
             inactive: {
                 background: '#2C2C2E',
@@ -596,7 +596,7 @@ export const darkTheme = {
         // Tool call colors - distinct from user messages
         toolCallBackground: '#343a40',         // Dark gray from palette
         toolCallHeaderBackground: '#495057',   // Medium dark gray from palette
-        toolCallBorder: '#5DC4DB',              // Teal accent border for left edge
+        toolCallBorder: '#FFFFFF',              // White accent border for left edge
 
         // Code/Syntax colors (brighter for dark mode)
         syntaxKeyword: '#569CD6',

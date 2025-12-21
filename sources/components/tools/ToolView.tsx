@@ -14,9 +14,7 @@ import { useRouter } from 'expo-router';
 import { PermissionFooter } from './PermissionFooter';
 import { parseToolUseError } from '@/utils/toolErrorParser';
 import { formatMCPTitle } from './views/MCPToolView';
-import { formatPermissionParams } from '@/utils/formatPermissionParams';
 import { t } from '@/text';
-import { layout } from '../layout';
 
 interface ToolViewProps {
     metadata: Metadata | null;
@@ -31,7 +29,6 @@ export const ToolView = React.memo<ToolViewProps>((props) => {
     const { tool, onPress, sessionId, messageId } = props;
     const router = useRouter();
     const { theme } = useUnistyles();
-    const [isExpanded, setIsExpanded] = React.useState(false);
 
     // Create default onPress handler for navigation
     const handlePress = React.useCallback(() => {
@@ -149,58 +146,6 @@ export const ToolView = React.memo<ToolViewProps>((props) => {
     // Get display text - prefer description, then status, then tool title
     const displayText = description || status || toolTitle;
     
-    // Format tool parameters for display
-    const formattedParams = tool.input ? formatPermissionParams(tool.input, 3, 30) : null;
-    
-    // Get action summary
-    const getActionSummary = () => {
-        if (tool.input?.command) {
-            const cmd = String(tool.input.command);
-            if (cmd.length > 40) return cmd.substring(0, 40) + '...';
-            return cmd;
-        }
-        if (tool.input?.path) {
-            return String(tool.input.path);
-        }
-        if (tool.input?.pattern) {
-            return `Search: ${String(tool.input.pattern)}`;
-        }
-        if (formattedParams) {
-            const firstLine = formattedParams.split('\n')[0];
-            if (firstLine) {
-                const colonIndex = firstLine.indexOf(':');
-                if (colonIndex > 0) {
-                    return firstLine.substring(colonIndex + 1).trim();
-                }
-            }
-        }
-        return null;
-    };
-    
-    const actionSummary = getActionSummary();
-    
-    // Get status badge info
-    const getStatusInfo = () => {
-        if (tool.permission?.status === 'denied' || tool.permission?.status === 'canceled') {
-            return { text: 'Denied', color: theme.colors.permissionButton?.deny?.background || '#FF3B30' };
-        }
-        if (isToolUseError) {
-            return { text: 'Error', color: theme.colors.warning || '#FF9500' };
-        }
-        switch (tool.state) {
-            case 'running':
-                return { text: 'Running', color: theme.colors.textSecondary };
-            case 'completed':
-                return { text: 'Completed', color: theme.colors.success };
-            case 'error':
-                return { text: 'Error', color: theme.colors.warning || '#FF9500' };
-            default:
-                return null;
-        }
-    };
-    
-    const statusInfo = getStatusInfo();
-    
     return (
         <View style={styles.container}>
             {/* Timeline line */}
@@ -209,93 +154,44 @@ export const ToolView = React.memo<ToolViewProps>((props) => {
             <View style={styles.iconWrapper}>
                 {icon}
             </View>
-            {/* Enhanced content card */}
-            <TouchableOpacity 
-                onPress={() => {
-                    if (isPressable && !isExpanded) {
-                        handlePress();
-                    } else {
-                        setIsExpanded(!isExpanded);
-                    }
-                }}
-                activeOpacity={0.7}
-                style={styles.cardContainer}
-            >
-                <View style={styles.cardContent}>
-                    {/* Header row */}
-                    <View style={styles.headerRow}>
-                        <View style={styles.headerLeft}>
-                            <Text style={styles.toolName} numberOfLines={1}>
-                                {toolTitle}
+            {/* Text content */}
+            <View style={styles.contentWrapper}>
+                {isPressable ? (
+                    <TouchableOpacity onPress={handlePress} activeOpacity={0.7} style={styles.textContainer}>
+                        <View style={styles.textRow}>
+                            <Text style={styles.toolText} numberOfLines={1}>
+                                {displayText}
                             </Text>
-                            {statusInfo && (
-                                <View style={[styles.statusBadge, { backgroundColor: statusInfo.color + '20' }]}>
-                                    <Text style={[styles.statusBadgeText, { color: statusInfo.color }]}>
-                                        {statusInfo.text}
-                                    </Text>
-                                </View>
-                            )}
-                        </View>
-                        <View style={styles.headerRight}>
                             {tool.state === 'running' && (
                                 <View style={styles.elapsedContainer}>
+                                    <Text style={styles.elapsedInline}> • </Text>
                                     <ElapsedView from={tool.createdAt} />
                                 </View>
                             )}
-                            {statusIcon && (
-                                <View style={styles.statusIconWrapper}>
-                                    {statusIcon}
+                        </View>
+                    </TouchableOpacity>
+                ) : (
+                    <View style={styles.textContainer}>
+                        <View style={styles.textRow}>
+                            <Text style={styles.toolText} numberOfLines={1}>
+                                {displayText}
+                            </Text>
+                            {tool.state === 'running' && (
+                                <View style={styles.elapsedContainer}>
+                                    <Text style={styles.elapsedInline}> • </Text>
+                                    <ElapsedView from={tool.createdAt} />
                                 </View>
-                            )}
-                            {formattedParams && (
-                                <TouchableOpacity 
-                                    onPress={(e) => {
-                                        e.stopPropagation();
-                                        setIsExpanded(!isExpanded);
-                                    }}
-                                    style={styles.expandButton}
-                                >
-                                    <Ionicons 
-                                        name={isExpanded ? "chevron-up" : "chevron-down"} 
-                                        size={16} 
-                                        color={theme.colors.textSecondary} 
-                                    />
-                                </TouchableOpacity>
                             )}
                         </View>
                     </View>
-                    
-                    {/* Action summary */}
-                    {actionSummary && (
-                        <Text style={styles.actionText} numberOfLines={isExpanded ? undefined : 1}>
-                            {actionSummary}
-                        </Text>
-                    )}
-                    
-                    {/* Expanded parameters */}
-                    {isExpanded && formattedParams && (
-                        <View style={styles.expandedParams}>
-                            {formattedParams.split('\n').map((line, idx) => {
-                                if (!line.trim()) return null;
-                                const colonIndex = line.indexOf(':');
-                                if (colonIndex === -1) {
-                                    return (
-                                        <Text key={idx} style={styles.paramText}>{line}</Text>
-                                    );
-                                }
-                                const key = line.substring(0, colonIndex).trim();
-                                const value = line.substring(colonIndex + 1).trim();
-                                return (
-                                    <View key={idx} style={styles.paramRow}>
-                                        <Text style={styles.paramKey}>{key}:</Text>
-                                        <Text style={styles.paramValue} numberOfLines={2}>{value}</Text>
-                                    </View>
-                                );
-                            })}
-                        </View>
-                    )}
+                )}
+            </View>
+            {/* Status icon on the right */}
+            {statusIcon && (
+                <View style={styles.statusIconWrapper}>
+                    {statusIcon}
                 </View>
-            </TouchableOpacity>
+            )}
 
             {/* Expanded content - only show when clicked/pressed */}
             {/* Content is hidden by default in timeline view, accessible via full view */}
@@ -318,12 +214,12 @@ function ElapsedView(props: { from: number }) {
 const styles = StyleSheet.create((theme) => ({
     container: {
         flexDirection: 'row',
-        alignItems: 'flex-start',
+        alignItems: 'center',
         paddingVertical: 8,
         paddingLeft: 20,
         paddingRight: 20,
         position: 'relative',
-        minHeight: 48,
+        minHeight: 32,
     },
     timelineLine: {
         position: 'absolute',
@@ -334,134 +230,45 @@ const styles = StyleSheet.create((theme) => ({
         backgroundColor: theme.colors.divider,
     },
     iconWrapper: {
-        width: 32,
-        height: 32,
+        width: 28,
+        height: 28,
         alignItems: 'center',
         justifyContent: 'center',
         marginRight: 12,
-        marginTop: 2,
         zIndex: 1,
         backgroundColor: theme.colors.surface,
-        borderRadius: 16,
-        borderWidth: 1,
-        borderColor: theme.colors.divider,
+        borderRadius: 14,
     },
-    cardContainer: {
+    contentWrapper: {
         flex: 1,
-        backgroundColor: theme.colors.surface,
-        borderRadius: 10,
-        borderWidth: 1,
-        borderColor: theme.colors.divider,
-        overflow: 'hidden',
-        maxWidth: layout.maxWidth,
-        ...Platform.select({
-            ios: {
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.05,
-                shadowRadius: 3,
-            },
-            android: {
-                elevation: 1,
-            },
-            default: {
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.05,
-                shadowRadius: 3,
-            },
-        }),
     },
-    cardContent: {
-        padding: 12,
-        maxWidth: '100%',
-    },
-    headerRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: 4,
-    },
-    headerLeft: {
-        flexDirection: 'row',
-        alignItems: 'center',
+    textContainer: {
         flex: 1,
-        marginRight: 8,
     },
-    headerRight: {
+    textRow: {
         flexDirection: 'row',
         alignItems: 'center',
     },
-    toolName: {
-        fontSize: 15,
-        fontWeight: '600',
+    toolText: {
+        fontSize: 14,
         color: theme.colors.text,
-        marginRight: 8,
-        flexShrink: 1,
-    },
-    statusBadge: {
-        paddingHorizontal: 6,
-        paddingVertical: 2,
-        borderRadius: 4,
-    },
-    statusBadgeText: {
-        fontSize: 10,
-        fontWeight: '600',
-        textTransform: 'uppercase',
-        letterSpacing: 0.5,
-    },
-    actionText: {
-        fontSize: 13,
-        color: theme.colors.textSecondary,
-        marginTop: 2,
-        fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
-        flexShrink: 1,
+        fontWeight: '400',
     },
     elapsedContainer: {
-        marginRight: 6,
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginLeft: 4,
     },
     elapsedInline: {
-        fontSize: 11,
+        fontSize: 13,
         color: theme.colors.textSecondary,
         fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
     },
     statusIconWrapper: {
-        marginLeft: 4,
-        width: 18,
-        height: 18,
+        marginLeft: 8,
+        width: 20,
+        height: 20,
         alignItems: 'center',
         justifyContent: 'center',
-    },
-    expandButton: {
-        padding: 4,
-        marginLeft: 4,
-    },
-    expandedParams: {
-        marginTop: 8,
-        paddingTop: 8,
-        borderTopWidth: 1,
-        borderTopColor: theme.colors.divider,
-    },
-    paramRow: {
-        flexDirection: 'row',
-        marginBottom: 4,
-    },
-    paramKey: {
-        fontSize: 11,
-        fontWeight: '500',
-        color: theme.colors.textSecondary,
-        minWidth: 60,
-        marginRight: 8,
-    },
-    paramValue: {
-        fontSize: 11,
-        color: theme.colors.text,
-        flex: 1,
-        fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
-    },
-    paramText: {
-        fontSize: 11,
-        color: theme.colors.textSecondary,
-        fontFamily: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
     },
 }));

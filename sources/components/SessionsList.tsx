@@ -2,17 +2,18 @@ import React from 'react';
 import { View, Pressable, FlatList } from 'react-native';
 import { Text } from '@/components/StyledText';
 import { usePathname } from 'expo-router';
-import { SessionListViewItem } from '@/sync/storage';
+import { SessionListViewItem, useAllMachines } from '@/sync/storage';
 import { Ionicons } from '@expo/vector-icons';
 import { getSessionName, useSessionStatus, getSessionSubtitle, getSessionAvatarId } from '@/utils/sessionUtils';
 import { Avatar } from './Avatar';
 import { ActiveSessionsGroup } from './ActiveSessionsGroup';
 import { ActiveSessionsGroupCompact } from './ActiveSessionsGroupCompact';
+import { ProjectCard } from './ProjectCard';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSetting, storage } from '@/sync/storage';
 import { useVisibleSessionListViewData } from '@/hooks/useVisibleSessionListViewData';
 import { Typography } from '@/constants/Typography';
-import { Session } from '@/sync/storageTypes';
+import { Session, Machine } from '@/sync/storageTypes';
 import { StatusDot } from './StatusDot';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { useIsTablet } from '@/utils/responsive';
@@ -245,6 +246,26 @@ export function SessionsList({
     const router = useRouter();
     const selectable = isTablet && !isSelectionMode;
     const experiments = useSetting('experiments');
+    const machines = useAllMachines();
+    
+    // Build machine lookup map
+    const machinesMap = React.useMemo(() => {
+        const map: Record<string, Machine> = {};
+        machines.forEach(machine => {
+            map[machine.id] = machine;
+        });
+        return map;
+    }, [machines]);
+    
+    // Get selected session ID from pathname
+    const selectedSessionId = React.useMemo(() => {
+        if (isTablet && pathname.startsWith('/session/')) {
+            const parts = pathname.split('/');
+            return parts[2];
+        }
+        return undefined;
+    }, [isTablet, pathname]);
+    
     const dataWithSelected = selectable ? React.useMemo(() => {
         return data?.map(item => ({
             ...item,
@@ -271,6 +292,7 @@ export function SessionsList({
             case 'header': return `header-${item.title}-${index}`;
             case 'active-sessions': return 'active-sessions';
             case 'project-group': return `project-group-${item.machine.id}-${item.displayPath}-${index}`;
+            case 'project-card': return `project-card-${item.projectPath}-${index}`;
             case 'session': return `session-${item.session.id}`;
         }
     }, []);
@@ -312,6 +334,19 @@ export function SessionsList({
                             {item.machine.metadata?.displayName || item.machine.metadata?.host || item.machine.id}
                         </Text>
                     </View>
+                );
+
+            case 'project-card':
+                const machine = item.machineId ? machinesMap[item.machineId] : null;
+                return (
+                    <ProjectCard
+                        projectPath={item.projectPath}
+                        displayPath={item.displayPath}
+                        sessions={item.sessions}
+                        machine={machine}
+                        selectedSessionId={selectedSessionId}
+                        showNewSessionButton={machine !== null}
+                    />
                 );
 
             case 'session':

@@ -3,7 +3,6 @@ import { View, Text, StyleSheet } from 'react-native';
 import { ToolViewProps } from "./_all";
 import { knownTools } from '../../tools/knownTools';
 import { ToolSectionView } from '../../tools/ToolSectionView';
-import { useUnistyles } from 'react-native-unistyles';
 
 export interface Todo {
     content: string;
@@ -13,7 +12,6 @@ export interface Todo {
 }
 
 export const TodoView = React.memo<ToolViewProps>(({ tool }) => {
-    const { theme } = useUnistyles();
     let todosList: Todo[] = [];
     
     // Try to get todos from input first
@@ -67,7 +65,7 @@ export const TodoView = React.memo<ToolViewProps>(({ tool }) => {
     return null;
 });
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create({
     container: {
         gap: 4,
     },
@@ -76,17 +74,17 @@ const styles = StyleSheet.create((theme) => ({
     },
     todoText: {
         fontSize: 14,
-        color: theme.colors.text,
+        color: '#000',
         flex: 1,
     },
     completedText: {
-        color: theme.colors.success,
+        color: '#34C759',
         textDecorationLine: 'line-through',
     },
     inProgressText: {
-        color: theme.colors.brand.primary,
+        color: '#FFFFFF',
     },
     pendingText: {
-        color: theme.colors.textSecondary,
+        color: '#666',
     },
-}));
+});

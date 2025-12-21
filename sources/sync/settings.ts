@@ -51,15 +51,15 @@ export type Settings = z.infer<typeof SettingsSchema>;
 //
 
 export const settingsDefaults: Settings = {
-    viewInline: false,
+    viewInline: true,
     inferenceOpenAIKey: null,
     expandTodos: true,
     showLineNumbers: true,
-    showLineNumbersInToolViews: false,
-    wrapLinesInDiffs: false,
+    showLineNumbersInToolViews: true,
+    wrapLinesInDiffs: true,
     analyticsOptOut: false,
     experiments: false,
-    alwaysShowContextSize: false,
+    alwaysShowContextSize: true,
     avatarStyle: 'brutalist',
     showFlavorIcons: true,
     compactSessionView: false,

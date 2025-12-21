@@ -28,3 +28,6 @@ export const SimpleCard = React.memo(({ title, children, style, className }: Sim
 
 
 
+
+
+
