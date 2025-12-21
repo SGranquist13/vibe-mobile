@@ -130,11 +130,11 @@ const styles = StyleSheet.create((theme) => ({
     retryButton: {
         paddingHorizontal: 20,
         paddingVertical: 10,
-        backgroundColor: '#007AFF',
+        backgroundColor: '#FFFFFF',
         borderRadius: 8,
     },
     retryButtonText: {
-        color: '#FFFFFF',
+        color: '#212529',
         fontSize: 16,
         fontWeight: '600',
     },

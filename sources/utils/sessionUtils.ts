@@ -56,8 +56,8 @@ export function useSessionStatus(session: Session): SessionStatus {
             isConnected: true,
             statusText: vibingMessage,
             shouldShowStatus: true,
-            statusColor: '#007AFF',
-            statusDotColor: '#007AFF',
+            statusColor: '#FFFFFF',
+            statusDotColor: '#FFFFFF',
             isPulsing: true
         };
     }

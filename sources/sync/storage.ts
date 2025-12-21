@@ -55,7 +55,8 @@ export type SessionListViewItem =
     | { type: 'header'; title: string }
     | { type: 'active-sessions'; sessions: Session[] }
     | { type: 'project-group'; displayPath: string; machine: Machine }
-    | { type: 'session'; session: Session; variant?: 'default' | 'no-path' };
+    | { type: 'session'; session: Session; variant?: 'default' | 'no-path' }
+    | { type: 'project-card'; projectPath: string; displayPath: string; sessions: Session[]; machineId: string | null };
 
 // Legacy type for backward compatibility - to be removed
 export type SessionListItem = string | Session;
@@ -107,6 +108,7 @@ interface StorageState {
     updateSessionDraft: (sessionId: string, draft: string | null) => void;
     updateSessionPermissionMode: (sessionId: string, mode: 'default' | 'acceptEdits' | 'bypassPermissions' | 'plan' | 'read-only' | 'safe-yolo' | 'yolo') => void;
     updateSessionModelMode: (sessionId: string, mode: ModelMode) => void;
+    updateSessionCcrMode: (sessionId: string, mode: 'default' | 'enabled' | 'disabled') => void;
     // Artifact methods
     applyArtifacts: (artifacts: DecryptedArtifact[]) => void;
     addArtifact: (artifact: DecryptedArtifact) => void;
@@ -137,6 +139,19 @@ interface StorageState {
     deleteFeedItem: (id: string) => void;
 }
 
+// Helper function to format path relative to home directory
+function formatPathRelativeToHomeDir(path: string, homeDir?: string): string {
+    if (!homeDir) return path;
+    const normalizedHome = homeDir.endsWith('/') ? homeDir.slice(0, -1) : homeDir;
+    if (path.startsWith(normalizedHome)) {
+        const relativePath = path.slice(normalizedHome.length);
+        if (relativePath.startsWith('/')) return '~' + relativePath;
+        if (relativePath === '') return '~';
+        return '~/' + relativePath;
+    }
+    return path;
+}
+
 // Helper function to build unified list view data from sessions and machines
 function buildSessionListViewData(
     sessions: Record<string, Session>
@@ -160,74 +175,92 @@ function buildSessionListViewData(
     // Build unified list view data
     const listData: SessionListViewItem[] = [];
 
-    // Add active sessions as a single item at the top (if any)
+    // Add active sessions as project cards at the top (grouped by project)
     if (activeSessions.length > 0) {
-        listData.push({ type: 'active-sessions', sessions: activeSessions });
-    }
-
-    // Group inactive sessions by date
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
-
-    let currentDateGroup: Session[] = [];
-    let currentDateString: string | null = null;
-
-    for (const session of inactiveSessions) {
-        const sessionDate = new Date(session.updatedAt);
-        const dateString = sessionDate.toDateString();
-
-        if (currentDateString !== dateString) {
-            // Process previous group
-            if (currentDateGroup.length > 0 && currentDateString) {
-                const groupDate = new Date(currentDateString);
-                const sessionDateOnly = new Date(groupDate.getFullYear(), groupDate.getMonth(), groupDate.getDate());
-
-                let headerTitle: string;
-                if (sessionDateOnly.getTime() === today.getTime()) {
-                    headerTitle = 'Today';
-                } else if (sessionDateOnly.getTime() === yesterday.getTime()) {
-                    headerTitle = 'Yesterday';
-                } else {
-                    const diffTime = today.getTime() - sessionDateOnly.getTime();
-                    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-                    headerTitle = `${diffDays} days ago`;
-                }
-
-                listData.push({ type: 'header', title: headerTitle });
-                currentDateGroup.forEach(sess => {
-                    listData.push({ type: 'session', session: sess });
+        // Group active sessions by project path
+        const activeProjectGroups = new Map<string, {
+            sessions: Session[];
+            machineId: string | null;
+            homeDir?: string;
+        }>();
+        
+        activeSessions.forEach(session => {
+            const projectPath = session.metadata?.path || 'Unknown Project';
+            const machineId = session.metadata?.machineId || null;
+            
+            if (!activeProjectGroups.has(projectPath)) {
+                activeProjectGroups.set(projectPath, {
+                    sessions: [],
+                    machineId,
+                    homeDir: session.metadata?.homeDir
                 });
             }
-
-            // Start new group
-            currentDateString = dateString;
-            currentDateGroup = [session];
-        } else {
-            currentDateGroup.push(session);
-        }
+            activeProjectGroups.get(projectPath)!.sessions.push(session);
+        });
+        
+        // Add active sessions header
+        listData.push({ type: 'header', title: 'Active' });
+        
+        // Add project cards for active sessions
+        Array.from(activeProjectGroups.entries())
+            .sort(([pathA], [pathB]) => pathA.localeCompare(pathB))
+            .forEach(([projectPath, group]) => {
+                const displayPath = formatPathRelativeToHomeDir(projectPath, group.homeDir);
+                listData.push({
+                    type: 'project-card',
+                    projectPath,
+                    displayPath,
+                    sessions: group.sessions,
+                    machineId: group.machineId
+                });
+            });
     }
 
-    // Process final group
-    if (currentDateGroup.length > 0 && currentDateString) {
-        const groupDate = new Date(currentDateString);
-        const sessionDateOnly = new Date(groupDate.getFullYear(), groupDate.getMonth(), groupDate.getDate());
-
-        let headerTitle: string;
-        if (sessionDateOnly.getTime() === today.getTime()) {
-            headerTitle = 'Today';
-        } else if (sessionDateOnly.getTime() === yesterday.getTime()) {
-            headerTitle = 'Yesterday';
-        } else {
-            const diffTime = today.getTime() - sessionDateOnly.getTime();
-            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-            headerTitle = `${diffDays} days ago`;
-        }
-
-        listData.push({ type: 'header', title: headerTitle });
-        currentDateGroup.forEach(sess => {
-            listData.push({ type: 'session', session: sess });
+    // Group inactive sessions by project path
+    if (inactiveSessions.length > 0) {
+        const projectGroups = new Map<string, {
+            sessions: Session[];
+            machineId: string | null;
+            homeDir?: string;
+            latestUpdate: number;
+        }>();
+        
+        inactiveSessions.forEach(session => {
+            const projectPath = session.metadata?.path || 'Unknown Project';
+            const machineId = session.metadata?.machineId || null;
+            
+            if (!projectGroups.has(projectPath)) {
+                projectGroups.set(projectPath, {
+                    sessions: [],
+                    machineId,
+                    homeDir: session.metadata?.homeDir,
+                    latestUpdate: session.updatedAt
+                });
+            }
+            const group = projectGroups.get(projectPath)!;
+            group.sessions.push(session);
+            // Track latest update time for sorting
+            if (session.updatedAt > group.latestUpdate) {
+                group.latestUpdate = session.updatedAt;
+            }
         });
+        
+        // Add recent projects header
+        listData.push({ type: 'header', title: 'Recent Projects' });
+        
+        // Sort project groups by latest update time and add as project cards
+        Array.from(projectGroups.entries())
+            .sort(([, groupA], [, groupB]) => groupB.latestUpdate - groupA.latestUpdate)
+            .forEach(([projectPath, group]) => {
+                const displayPath = formatPathRelativeToHomeDir(projectPath, group.homeDir);
+                listData.push({
+                    type: 'project-card',
+                    projectPath,
+                    displayPath,
+                    sessions: group.sessions,
+                    machineId: group.machineId
+                });
+            });
     }
 
     return listData;
@@ -777,6 +810,25 @@ export const storage = create<StorageState>()((set, get) => {
             };
 
             // No need to rebuild sessionListViewData since model mode doesn't affect the list display
+            return {
+                ...state,
+                sessions: updatedSessions
+            };
+        }),
+        updateSessionCcrMode: (sessionId: string, mode: 'default' | 'enabled' | 'disabled') => set((state) => {
+            const session = state.sessions[sessionId];
+            if (!session) return state;
+
+            // Update the session with the new CCR mode
+            const updatedSessions = {
+                ...state.sessions,
+                [sessionId]: {
+                    ...session,
+                    ccrMode: mode === 'default' ? null : mode
+                }
+            };
+
+            // No need to rebuild sessionListViewData since CCR mode doesn't affect the list display
             return {
                 ...state,
                 sessions: updatedSessions

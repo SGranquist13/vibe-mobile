@@ -51,8 +51,8 @@ const ChatListInternal = React.memo((props: {
             {/* Subtle background gradient */}
             <LinearGradient
                 colors={theme.dark 
-                    ? ['rgba(18, 18, 20, 0)', 'rgba(28, 28, 30, 0.3)', 'rgba(18, 18, 20, 0)']
-                    : ['rgba(250, 250, 252, 0)', 'rgba(255, 255, 255, 0.5)', 'rgba(250, 250, 252, 0)']
+                    ? ['rgba(33, 37, 41, 0)', 'rgba(52, 58, 64, 0.3)', 'rgba(33, 37, 41, 0)']
+                    : ['rgba(248, 249, 250, 0)', 'rgba(255, 255, 255, 0.5)', 'rgba(248, 249, 250, 0)']
                 }
                 start={{ x: 0, y: 0 }}
                 end={{ x: 0, y: 1 }}
@@ -78,7 +78,6 @@ const ChatListInternal = React.memo((props: {
         </View>
     )
 });
-
 const styles = StyleSheet.create({
     container: {
         flex: 1,

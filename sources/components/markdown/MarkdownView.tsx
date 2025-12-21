@@ -42,7 +42,7 @@ export const MarkdownView = React.memo((props: {
     }, [props.markdown, router]);
     const renderContent = () => {
         return (
-            <View>
+            <View style={{ width: '100%', flexShrink: 1, maxWidth: '100%' }}>
                 {blocks.map((block, index) => {
                     if (block.type === 'text') {
                         return <RenderTextBlock spans={block.content} key={index} first={index === 0} last={index === blocks.length - 1} selectable={selectable} />;
@@ -78,21 +78,21 @@ export const MarkdownView = React.memo((props: {
 });
 
 function RenderTextBlock(props: { spans: MarkdownSpan[], first: boolean, last: boolean, selectable: boolean }) {
-    return <Text selectable={props.selectable} style={[style.text, props.first && style.first, props.last && style.last]}><RenderSpans spans={props.spans} baseStyle={style.text} /></Text>;
+    return <Text selectable={props.selectable} style={[style.text, props.first && style.first, props.last && style.last, { maxWidth: '100%', flexShrink: 1 }]}><RenderSpans spans={props.spans} baseStyle={style.text} /></Text>;
 }
 
 function RenderHeaderBlock(props: { level: 1 | 2 | 3 | 4 | 5 | 6, spans: MarkdownSpan[], first: boolean, last: boolean, selectable: boolean }) {
     const s = (style as any)[`header${props.level}`];
-    const headerStyle = [style.header, s, props.first && style.first, props.last && style.last];
+    const headerStyle = [style.header, s, props.first && style.first, props.last && style.last, { maxWidth: '100%', flexShrink: 1 }];
     return <Text selectable={props.selectable} style={headerStyle}><RenderSpans spans={props.spans} baseStyle={headerStyle} /></Text>;
 }
 
 function RenderListBlock(props: { items: MarkdownSpan[][], first: boolean, last: boolean, selectable: boolean }) {
     const listStyle = [style.text, style.list];
     return (
-        <View style={{ flexDirection: 'column', marginBottom: 8, gap: 1 }}>
+        <View style={{ flexDirection: 'column', marginBottom: 8, gap: 1, maxWidth: '100%', flexShrink: 1 }}>
             {props.items.map((item, index) => (
-                <Text selectable={props.selectable} style={listStyle} key={index}>- <RenderSpans spans={item} baseStyle={listStyle} /></Text>
+                <Text selectable={props.selectable} style={[listStyle, { maxWidth: '100%', flexShrink: 1 }]} key={index}>- <RenderSpans spans={item} baseStyle={listStyle} /></Text>
             ))}
         </View>
     );
@@ -101,9 +101,9 @@ function RenderListBlock(props: { items: MarkdownSpan[][], first: boolean, last:
 function RenderNumberedListBlock(props: { items: { number: number, spans: MarkdownSpan[] }[], first: boolean, last: boolean, selectable: boolean }) {
     const listStyle = [style.text, style.list];
     return (
-        <View style={{ flexDirection: 'column', marginBottom: 8, gap: 1 }}>
+        <View style={{ flexDirection: 'column', marginBottom: 8, gap: 1, maxWidth: '100%', flexShrink: 1 }}>
             {props.items.map((item, index) => (
-                <Text selectable={props.selectable} style={listStyle} key={index}>{item.number.toString()}. <RenderSpans spans={item.spans} baseStyle={listStyle} /></Text>
+                <Text selectable={props.selectable} style={[listStyle, { maxWidth: '100%', flexShrink: 1 }]} key={index}>{item.number.toString()}. <RenderSpans spans={item.spans} baseStyle={listStyle} /></Text>
             ))}
         </View>
     );
@@ -168,9 +168,9 @@ function RenderSpans(props: { spans: MarkdownSpan[], baseStyle?: any }) {
     return (<>
         {props.spans.map((span, index) => {
             if (span.url) {
-                return <Link key={index} href={span.url as any} target="_blank" style={[style.link, span.styles.map(s => style[s])]}>{span.text}</Link>
+                return <Link key={index} href={span.url as any} target="_blank" style={[style.link, span.styles.map(s => style[s]), { flexShrink: 1, maxWidth: '100%' }]}>{span.text}</Link>
             } else {
-                return <Text key={index} selectable style={[props.baseStyle, span.styles.map(s => style[s])]}>{span.text}</Text>
+                return <Text key={index} selectable style={[props.baseStyle, span.styles.map(s => style[s]), { flexShrink: 1, maxWidth: '100%' }]}>{span.text}</Text>
             }
         })}
     </>)
@@ -189,6 +189,9 @@ const style = StyleSheet.create((theme) => ({
         marginBottom: 8,
         color: theme.colors.text,
         fontWeight: '400',
+        flexWrap: 'wrap',
+        flexShrink: 1,
+        maxWidth: '100%',
     },
 
     italic: {

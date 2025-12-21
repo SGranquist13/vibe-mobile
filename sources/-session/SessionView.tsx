@@ -238,7 +238,7 @@ function SessionViewLoaded({ sessionId, session }: { sessionId: string, session:
         isMicActive: realtimeStatus === 'connected' || realtimeStatus === 'connecting'
     }), [handleMicrophonePress, realtimeStatus]);
 
-    // Create PR handler - sends PR creation prompt to existing session
+    // Create PR handler - fills input with PR creation prompt
     const handleCreatePR = React.useCallback(() => {
         const prPrompt = `Create a pull request with the current changes. Please:
 1. Check the current git status to see what files have been modified
@@ -247,9 +247,8 @@ function SessionViewLoaded({ sessionId, session }: { sessionId: string, session:
 4. Push the branch to the remote repository
 5. Create a pull request with a descriptive title and body explaining the changes`;
         
-        sync.sendMessage(sessionId, prPrompt);
-        trackMessageSent();
-    }, [sessionId]);
+        setMessage(prPrompt);
+    }, []);
 
     // Trigger session visibility and initialize git status sync
     React.useLayoutEffect(() => {

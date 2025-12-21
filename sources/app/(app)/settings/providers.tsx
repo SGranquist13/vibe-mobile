@@ -84,6 +84,19 @@ export default function ProvidersScreen() {
                 })}
             </ItemGroup>
 
+            <ItemGroup title="Claude Code Router" elevated={false} headerStyle={{ paddingTop: Platform.select({ ios: 12, default: 8 }) }} containerStyle={{ borderRadius: Platform.select({ ios: 8, default: 10 }) }}>
+                <Item
+                    title="CCR Setup Guide"
+                    subtitle="Configure Claude Code Router for multi-provider support"
+                    icon={<Ionicons name="git-network-outline" size={29} color={theme.colors.text} />}
+                    onPress={() => {
+                        console.log('CCR Setup pressed');
+                        router.push('/settings/ccr-setup');
+                    }}
+                    showChevron
+                />
+            </ItemGroup>
+
             <ItemGroup title={t('providerSettings.actions')} elevated={false} headerStyle={{ paddingTop: Platform.select({ ios: 12, default: 8 }) }} containerStyle={{ borderRadius: Platform.select({ ios: 8, default: 10 }) }}>
                 <Item
                     title={t('providerSettings.importAgents')}

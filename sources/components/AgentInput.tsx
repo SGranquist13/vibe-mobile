@@ -991,80 +991,9 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                     </View>
                 )}
                 {/* Configuration buttons above input - only show in new session view */}
-                {(props.onModelModeChange || props.onPermissionModeChange || props.onAgentClick || props.onMachineClick || props.onCloudSessionClick || props.onPathClick) && (
+                {(props.onAgentClick || props.onMachineClick || props.onCloudSessionClick || props.onPathClick) && (
                     <View style={styles.configButtonsContainer}>
                         <View style={styles.configButtonsInner}>
-                            {/* Model selector */}
-                            {props.onModelModeChange && (
-                                <Pressable
-                                    onPress={() => {
-                                        hapticsLight();
-                                        setShowModelDropdown(prev => !prev);
-                                    }}
-                                    hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-                                    style={(p) => ({
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        backgroundColor: theme.colors.input.background,
-                                        borderRadius: Platform.select({ default: 18, android: 22 }),
-                                        paddingHorizontal: 14,
-                                        paddingVertical: 10,
-                                        justifyContent: 'center',
-                                        minHeight: 44,
-                                        opacity: p.pressed ? 0.7 : 1,
-                                        gap: 8,
-                                    })}
-                                >
-                                    <Text style={{
-                                        fontSize: 14,
-                                        color: theme.colors.button.secondary.tint,
-                                        fontWeight: '600',
-                                        ...Typography.default('semiBold'),
-                                    }}>
-                                        {getFullModelName(props.modelMode, agentType)}
-                                    </Text>
-                                    <Ionicons
-                                        name={showModelDropdown ? "chevron-up" : "chevron-down"}
-                                        size={16}
-                                        color={theme.colors.button.secondary.tint}
-                                    />
-                                </Pressable>
-                            )}
-
-                            {/* Permission mode selector */}
-                            {props.onPermissionModeChange && (agentType === 'claude' || agentType === 'codex') && (
-                                <Pressable
-                                    onPress={handleSettingsPress}
-                                    hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
-                                    style={(p) => ({
-                                        flexDirection: 'row',
-                                        alignItems: 'center',
-                                        backgroundColor: theme.colors.input.background,
-                                        borderRadius: Platform.select({ default: 18, android: 22 }),
-                                        paddingHorizontal: 14,
-                                        paddingVertical: 10,
-                                        justifyContent: 'center',
-                                        minHeight: 44,
-                                        opacity: p.pressed ? 0.7 : 1,
-                                        gap: 8,
-                                    })}
-                                >
-                                    <Text style={{
-                                        fontSize: 14,
-                                        color: theme.colors.button.secondary.tint,
-                                        fontWeight: '600',
-                                        ...Typography.default('semiBold'),
-                                    }}>
-                                        {getFullPermissionModeName(props.permissionMode, agentType)}
-                                    </Text>
-                                    <Ionicons
-                                        name={showSettings ? "chevron-up" : "chevron-down"}
-                                        size={16}
-                                        color={theme.colors.button.secondary.tint}
-                                    />
-                                </Pressable>
-                            )}
-
                             {/* Agent selector button */}
                             {props.agentType && props.onAgentClick && (
                                 <Pressable
@@ -1344,6 +1273,57 @@ export const AgentInput = React.memo(React.forwardRef<MultiTextInputHandle, Agen
                                         )}
                                     </Pressable>
                                 </Shaker>
+                            )}
+
+                            {/* Model selector button */}
+                            {props.onModelModeChange && (
+                                <Pressable
+                                    style={(p) => ({
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        borderRadius: Platform.select({ default: 18, android: 22 }),
+                                        paddingHorizontal: 12,
+                                        paddingVertical: 10,
+                                        justifyContent: 'center',
+                                        minHeight: 44,
+                                        opacity: p.pressed ? 0.7 : 1,
+                                    })}
+                                    hitSlop={{ top: 5, bottom: 10, left: 0, right: 0 }}
+                                    onPress={() => {
+                                        hapticsLight();
+                                        setShowModelDropdown(prev => !prev);
+                                    }}
+                                >
+                                    <Ionicons
+                                        name="layers-outline"
+                                        size={18}
+                                        color={theme.colors.button.secondary.tint}
+                                    />
+                                </Pressable>
+                            )}
+
+                            {/* Permission mode selector button */}
+                            {props.onPermissionModeChange && (agentType === 'claude' || agentType === 'codex') && (
+                                <Pressable
+                                    style={(p) => ({
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        borderRadius: Platform.select({ default: 18, android: 22 }),
+                                        paddingHorizontal: 12,
+                                        paddingVertical: 10,
+                                        justifyContent: 'center',
+                                        minHeight: 44,
+                                        opacity: p.pressed ? 0.7 : 1,
+                                    })}
+                                    hitSlop={{ top: 5, bottom: 10, left: 0, right: 0 }}
+                                    onPress={handleSettingsPress}
+                                >
+                                    <Ionicons
+                                        name="shield-outline"
+                                        size={18}
+                                        color={theme.colors.button.secondary.tint}
+                                    />
+                                </Pressable>
                             )}
 
                             {/* Create PR button - only for session view */}

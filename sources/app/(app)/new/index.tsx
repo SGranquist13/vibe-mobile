@@ -212,17 +212,17 @@ function NewSessionScreen() {
         // Check if agent type was provided in temp data
         if (tempSessionData?.agentType) {
             const tempAgent = tempSessionData.agentType;
-            // If experiments disabled and temp agent is gemini/cursor, fall back to claude
-            if (!experimentsEnabled && (tempAgent === 'gemini' || tempAgent === 'cursor')) {
+            // If experiments disabled and temp agent is codex/gemini/cursor, fall back to claude
+            if (!experimentsEnabled && (tempAgent === 'codex' || tempAgent === 'gemini' || tempAgent === 'cursor')) {
                 return 'claude';
             }
             return tempAgent;
         }
         // Initialize with last used agent if valid, otherwise default to 'claude'
-        // If experiments disabled and last agent is gemini/cursor, fall back to claude
-        if (lastUsedAgent === 'claude' || lastUsedAgent === 'codex') {
-            return lastUsedAgent;
-        } else if (experimentsEnabled && (lastUsedAgent === 'gemini' || lastUsedAgent === 'cursor')) {
+        // If experiments disabled and last agent is codex/gemini/cursor, fall back to claude
+        if (lastUsedAgent === 'claude') {
+            return 'claude';
+        } else if (experimentsEnabled && (lastUsedAgent === 'codex' || lastUsedAgent === 'gemini' || lastUsedAgent === 'cursor')) {
             return lastUsedAgent;
         }
         return 'claude';
@@ -232,10 +232,10 @@ function NewSessionScreen() {
         setAgentType(prev => {
             // Cycle through agents based on experiments flag
             // If experiments enabled: claude -> codex -> gemini -> cursor -> claude
-            // If experiments disabled: claude -> codex -> claude
+            // If experiments disabled: claude -> claude (codex is experimental)
             const agentOrder: Array<'claude' | 'codex' | 'gemini' | 'cursor'> = experimentsEnabled
                 ? ['claude', 'codex', 'gemini', 'cursor']
-                : ['claude', 'codex'];
+                : ['claude'];
             const currentIndex = agentOrder.indexOf(prev);
             const nextIndex = (currentIndex + 1) % agentOrder.length;
             const newAgent = agentOrder[nextIndex];
@@ -301,10 +301,10 @@ function NewSessionScreen() {
     });
 
     // Reset permission and model modes when agent type changes
-    // Also handle experiments flag changes - if disabled, reset to claude/codex
+    // Also handle experiments flag changes - if disabled, reset to claude
     React.useEffect(() => {
-        // If experiments disabled and current agent is gemini/cursor, switch to claude
-        if (!experimentsEnabled && (agentType === 'gemini' || agentType === 'cursor')) {
+        // If experiments disabled and current agent is codex/gemini/cursor, switch to claude
+        if (!experimentsEnabled && (agentType === 'codex' || agentType === 'gemini' || agentType === 'cursor')) {
             setAgentType('claude');
             setPermissionMode('default');
             setModelMode('default');

@@ -122,7 +122,7 @@ function UserTextBlock(props: {
         </View>
         <View style={styles.userMessageFooter}>
           <Text style={[styles.timestamp, { color: theme.colors.textSecondary }]}>{formatTimestamp(props.message.createdAt)}</Text>
-          <View style={[styles.userLabel, { backgroundColor: theme.dark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)' }]}>
+          <View style={[styles.userLabel, { backgroundColor: theme.dark ? 'rgba(248, 249, 250, 0.1)' : 'rgba(33, 37, 41, 0.05)' }]}>
             <Text style={[styles.userLabelText, { color: theme.colors.textSecondary }]}>You</Text>
           </View>
         </View>
@@ -165,7 +165,7 @@ function AgentTextBlock(props: {
         </View>
         <View style={styles.agentMessageFooter}>
           <Text style={[styles.timestamp, { color: theme.colors.textSecondary }]}>{formatTimestamp(props.message.createdAt)}</Text>
-          <View style={[styles.agentLabel, { backgroundColor: theme.dark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)' }]}>
+          <View style={[styles.agentLabel, { backgroundColor: theme.dark ? 'rgba(248, 249, 250, 0.1)' : 'rgba(33, 37, 41, 0.05)' }]}>
             <Text style={[styles.agentLabelText, { color: theme.colors.textSecondary }]}>{getAgentName()}</Text>
           </View>
         </View>
@@ -249,6 +249,8 @@ const styles = StyleSheet.create((theme) => ({
     flexGrow: 1,
     flexBasis: 0,
     maxWidth: layout.maxWidth,
+    width: '100%',
+    overflow: 'hidden',
   },
   userMessageContainer: {
     maxWidth: '100%',
@@ -263,27 +265,29 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'flex-end',
   },
   userMessageBubble: {
-    borderRadius: 24,
-    backgroundColor: theme.dark ? 'rgba(255, 255, 255, 0.06)' : '#F5F5F7',
+    borderRadius: 6,
+    backgroundColor: theme.colors.userMessageBackground,
+    maxWidth: layout.maxWidth,
+    overflow: 'hidden',
     ...Platform.select({
       ios: {
         shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: theme.dark ? 0.3 : 0.08,
-        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: theme.dark ? 0.15 : 0.04,
+        shadowRadius: 4,
       },
       android: {
-        elevation: 5,
+        elevation: 2,
       },
       default: {
         shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: theme.dark ? 0.3 : 0.08,
-        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: theme.dark ? 0.15 : 0.04,
+        shadowRadius: 4,
       },
     }),
     borderWidth: theme.dark ? 1 : 0,
-    borderColor: theme.dark ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
+    borderColor: theme.dark ? theme.colors.border.light : 'transparent',
   },
   userMessageContent: {
     paddingHorizontal: 18,
@@ -291,6 +295,7 @@ const styles = StyleSheet.create((theme) => ({
     ...Typography.default(),
     lineHeight: 24,
     letterSpacing: 0.15,
+    flexWrap: 'wrap',
   },
   userMessageFooter: {
     flexDirection: 'row',
@@ -299,7 +304,7 @@ const styles = StyleSheet.create((theme) => ({
     gap: 8,
   },
   userLabel: {
-    borderRadius: 8,
+    borderRadius: 4,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
@@ -312,39 +317,53 @@ const styles = StyleSheet.create((theme) => ({
     marginHorizontal: 20,
     marginBottom: 24,
     alignSelf: 'flex-start',
+    width: '100%',
+    maxWidth: '100%',
+    flexShrink: 1,
   },
   agentMessageBubbleWrapper: {
     alignItems: 'flex-start',
+    width: '100%',
+    maxWidth: '100%',
+    flexShrink: 1,
   },
   agentMessageBubble: {
-    borderRadius: 24,
-    backgroundColor: theme.dark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
+    borderRadius: 6,
+    backgroundColor: theme.colors.surface,
+    width: '100%',
+    maxWidth: layout.maxWidth,
+    overflow: 'hidden',
+    flexShrink: 1,
     ...Platform.select({
       ios: {
         shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: theme.dark ? 0.35 : 0.1,
-        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: theme.dark ? 0.15 : 0.04,
+        shadowRadius: 4,
       },
       android: {
-        elevation: 5,
+        elevation: 2,
       },
       default: {
         shadowColor: '#000000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: theme.dark ? 0.35 : 0.1,
-        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: theme.dark ? 0.15 : 0.04,
+        shadowRadius: 4,
       },
     }),
     borderWidth: theme.dark ? 1 : 0,
-    borderColor: theme.dark ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
+    borderColor: theme.dark ? theme.colors.border.default : 'transparent',
   },
   agentMessageContent: {
     paddingHorizontal: 18,
     paddingVertical: 14,
+    width: '100%',
+    maxWidth: '100%',
+    flexShrink: 1,
     ...Typography.default(),
     lineHeight: 24,
     letterSpacing: 0.15,
+    flexWrap: 'wrap',
   },
   agentMessageFooter: {
     flexDirection: 'row',
@@ -353,7 +372,7 @@ const styles = StyleSheet.create((theme) => ({
     gap: 8,
   },
   agentLabel: {
-    borderRadius: 8,
+    borderRadius: 4,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
@@ -380,6 +399,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   toolContainer: {
     marginHorizontal: 0,
+    width: '100%',
+    maxWidth: '100%',
+    overflow: 'hidden',
   },
   debugText: {
     color: theme.colors.agentEventText,

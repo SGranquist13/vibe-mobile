@@ -105,10 +105,11 @@ export const HomeHeaderNotAuth = React.memo(() => {
     const { theme } = useUnistyles();
     return (
         <Header
-            title={<HeaderTitleWithSubtitle subtitle={serverInfo.isCustom ? serverInfo.hostname + (serverInfo.port ? `:${serverInfo.port}` : '') : undefined} />}
+            title={<HeaderTitleNotAuth subtitle={serverInfo.isCustom ? serverInfo.hostname + (serverInfo.port ? `:${serverInfo.port}` : '') : undefined} />}
             headerRight={() => <HeaderRightNotAuth />}
-            headerLeft={() => <HeaderLeft />}
+            headerLeft={() => <HeaderLeftNotAuth />}
             headerShadowVisible={false}
+            headerTransparent={true}
             headerBackgroundColor={theme.colors.groupped.background}
         />
     )
@@ -158,6 +159,33 @@ function HeaderLeft() {
                 color: theme.colors.header.tint 
             }}>
                 VOTG
+            </Text>
+        </View>
+    );
+}
+
+function HeaderLeftNotAuth() {
+    const { theme } = useUnistyles();
+    return (
+        <View style={{ justifyContent: 'center', height: 32, paddingLeft: 8 }}>
+            <Text style={{ 
+                fontSize: 22, 
+                ...Typography.logo(), 
+                color: theme.colors.header.tint 
+            }}>
+                Vibe
+            </Text>
+        </View>
+    );
+}
+
+function HeaderTitleNotAuth({ subtitle }: { subtitle?: string }) {
+    const styles = stylesheet;
+    if (!subtitle) return null;
+    return (
+        <View style={styles.titleContainer}>
+            <Text style={styles.subtitleText}>
+                {subtitle}
             </Text>
         </View>
     );

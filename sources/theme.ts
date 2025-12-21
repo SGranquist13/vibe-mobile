@@ -24,25 +24,25 @@ export const lightTheme = {
         // Main colors (from marketing light theme)
         //
 
-        text: '#3e3c38',                 // Dark charcoal (marketing)
+        text: '#212529',                 // Darkest from palette
         textDestructive: Platform.select({ ios: '#FF3B30', default: '#F44336' }),
-        textSecondary: '#6b6962',        // Medium gray-brown (marketing)
-        textTertiary: '#96948c',         // Light gray (marketing)
+        textSecondary: '#6c757d',        // Medium gray from palette
+        textTertiary: '#adb5bd',         // Light gray from palette
         textLink: '#d97757',             // Coral links
         warningCritical: '#FF3B30',
-        warning: '#96948c',
+        warning: '#adb5bd',
         success: '#22c55e',              // Green from marketing
         surface: '#ffffff',              // White cards
-        surfaceRipple: 'rgba(62, 60, 56, 0.08)',  // Marketing border-subtle
-        surfacePressed: '#e8e6df',       // Marketing bg-secondary
-        surfaceSelected: '#dedbd2',      // Marketing bg-tertiary
-        surfacePressedOverlay: Platform.select({ ios: '#e8e6df', default: 'transparent' }),
-        surfaceHigh: '#f8f7f4',          // Slightly off-white
-        surfaceHighest: '#f0eee5',       // Marketing bg-primary
+        surfaceRipple: 'rgba(33, 37, 41, 0.08)',  // Using palette dark with opacity
+        surfacePressed: '#e9ecef',       // Light gray from palette
+        surfaceSelected: '#dee2e6',      // Lighter gray from palette
+        surfacePressedOverlay: Platform.select({ ios: '#e9ecef', default: 'transparent' }),
+        surfaceHigh: '#f8f9fa',          // Lightest from palette
+        surfaceHighest: '#f8f9fa',       // Lightest from palette
         surfaceElevated: '#ffffff',      // Pure white for elevation
-        surfaceOverlay: 'rgba(62, 60, 56, 0.02)',
-        divider: 'rgba(62, 60, 56, 0.08)',  // Marketing border-subtle
-        dividerLight: 'rgba(62, 60, 56, 0.04)',
+        surfaceOverlay: 'rgba(33, 37, 41, 0.02)',
+        divider: '#dee2e6',              // Light gray from palette
+        dividerLight: '#e9ecef',         // Lighter gray from palette
 
         //
         // Elevation & Shadows - Dramatic depth system
@@ -92,9 +92,9 @@ export const lightTheme = {
         //
 
         border: {
-            default: 'rgba(62, 60, 56, 0.15)',     // Marketing border-active
-            light: 'rgba(62, 60, 56, 0.08)',       // Marketing border-subtle
-            dark: 'rgba(62, 60, 56, 0.25)',
+            default: '#ced4da',                     // Medium gray from palette
+            light: '#dee2e6',                       // Light gray from palette
+            dark: '#adb5bd',                        // Slightly darker gray from palette
             accent: '#d97757',                      // Coral accent border
             accentLight: '#e59477',                 // Light coral border
             success: '#22c55e',
@@ -107,13 +107,13 @@ export const lightTheme = {
         //
 
         groupped: {
-            background: '#f0eee5',                  // Marketing bg-primary (warm cream)
-            chevron: '#96948c',                     // Marketing text-tertiary
-            sectionTitle: '#6b6962',                // Marketing text-secondary
+            background: '#f8f9fa',                  // Lightest from palette
+            chevron: '#adb5bd',                     // Light gray from palette
+            sectionTitle: '#6c757d',                // Medium gray from palette
         },
         header: {
             background: '#ffffff',
-            tint: '#3e3c38'                  // Marketing text-primary
+            tint: '#212529'                  // Darkest from palette
         },
         switch: {
             track: {
@@ -161,11 +161,11 @@ export const lightTheme = {
             }
         },
         input: {
-            background: '#f8f7f4',
+            background: '#f8f9fa',               // Lightest from palette
             backgroundFocused: '#FFFFFF',
-            text: '#3e3c38',                     // Marketing text-primary
-            placeholder: '#96948c',              // Marketing text-tertiary
-            border: 'rgba(62, 60, 56, 0.15)',
+            text: '#212529',                     // Darkest from palette
+            placeholder: '#adb5bd',              // Light gray from palette
+            border: '#ced4da',                   // Medium gray from palette
             borderFocused: '#d97757',            // Coral when focused
             borderError: '#FF3B30',
         },
@@ -228,8 +228,8 @@ export const lightTheme = {
                 text: '#FFFFFF',
             },
             allowAll: {
-                background: '#007AFF',
-                text: '#FFFFFF',
+                background: '#FFFFFF',
+                text: '#212529',
             },
             inactive: {
                 background: '#E5E5EA',
@@ -270,13 +270,13 @@ export const lightTheme = {
         },
 
         // Message View colors
-        userMessageBackground: '#ffffff',  // White for contrast with tan background
-        userMessageText: '#000000',
-        agentMessageText: '#000000',
-        agentEventText: '#666666',
+        userMessageBackground: '#f8f9fa',  // Lightest from palette
+        userMessageText: '#212529',         // Darkest from palette
+        agentMessageText: '#212529',        // Darkest from palette
+        agentEventText: '#6c757d',          // Medium gray from palette
         // Tool call colors - distinct from user messages
-        toolCallBackground: '#ffffff',          // White for contrast with tan background
-        toolCallHeaderBackground: '#ffffff',     // White for contrast with tan background
+        toolCallBackground: '#ffffff',          // White for contrast
+        toolCallHeaderBackground: '#ffffff',     // White for contrast
         toolCallBorder: '#d97757',              // Coral accent border for left edge
 
         // Code/Syntax colors
@@ -327,41 +327,41 @@ export const darkTheme = {
         //
 
         brand: {
-            primary: '#5DC4DB',              // Lighter teal for dark mode
-            primaryDark: '#2BACCC',          // Main teal
-            primaryDarker: '#1A8AA8',        // Darker teal
-            primaryLight: '#8DD9EA',         // Light teal
-            primaryLighter: '#B3E5F0',       // Even lighter
-            primaryPale: '#2C4A52',          // Dark teal for backgrounds
-            primaryAlpha10: 'rgba(93, 196, 219, 0.1)',
-            primaryAlpha20: 'rgba(93, 196, 219, 0.2)',
-            primaryAlpha30: 'rgba(93, 196, 219, 0.3)',
+            primary: '#FFFFFF',              // White for dark mode
+            primaryDark: '#FFFFFF',          // White
+            primaryDarker: '#FFFFFF',        // White
+            primaryLight: '#FFFFFF',         // White
+            primaryLighter: '#FFFFFF',       // White
+            primaryPale: '#FFFFFF',          // White for backgrounds
+            primaryAlpha10: 'rgba(255, 255, 255, 0.1)',
+            primaryAlpha20: 'rgba(255, 255, 255, 0.2)',
+            primaryAlpha30: 'rgba(255, 255, 255, 0.3)',
         },
 
         //
         // Main colors
         //
 
-        text: '#ffffff',
+        text: '#f8f9fa',                     // Lightest from palette
         textDestructive: Platform.select({ ios: '#FF453A', default: '#F48FB1' }),
-        textSecondary: Platform.select({ ios: '#8E8E93', default: '#CAC4D0' }),
-        textTertiary: '#666666',
-        textLink: '#5DC4DB',                 // Lighter teal for visibility
+        textSecondary: '#adb5bd',            // Light gray from palette
+        textTertiary: '#6c757d',             // Medium gray from palette
+        textLink: '#FFFFFF',                 // White for visibility
         warningCritical: '#FF453A',
-        warning: '#8E8E93',
+        warning: '#adb5bd',
         success: '#32D74B',
-        surface: Platform.select({ ios: '#18171C', default: '#212121' }),
-        surfaceRipple: 'rgba(255, 255, 255, 0.08)',
-        surfacePressed: '#2C2C2E',
-        surfaceSelected: '#2C2C2E',
-        surfacePressedOverlay: Platform.select({ ios: '#2C2C2E', default: 'transparent' }),
-        // iOS dark theme is #1c1c1e for items, and #000 for the background
-        surfaceHigh: Platform.select({ ios: '#2C2C2E', default: '#171717' }),
-        surfaceHighest: Platform.select({ ios: '#38383A', default: '#292929' }),
-        surfaceElevated: '#262626',          // Elevated surface for dark mode
-        surfaceOverlay: 'rgba(255, 255, 255, 0.02)',
-        divider: Platform.select({ ios: '#38383A', default: '#292929' }),
-        dividerLight: '#2A2A2A',
+        surface: '#343a40',                  // Dark gray from palette
+        surfaceRipple: 'rgba(248, 249, 250, 0.08)',  // Using palette light with opacity
+        surfacePressed: '#495057',           // Medium dark gray from palette
+        surfaceSelected: '#495057',          // Medium dark gray from palette
+        surfacePressedOverlay: Platform.select({ ios: '#495057', default: 'transparent' }),
+        // iOS dark theme uses palette colors
+        surfaceHigh: '#495057',              // Medium dark gray from palette
+        surfaceHighest: '#495057',           // Medium dark gray from palette
+        surfaceElevated: '#343a40',          // Dark gray from palette for elevation
+        surfaceOverlay: 'rgba(248, 249, 250, 0.02)',
+        divider: '#495057',                  // Medium dark gray from palette
+        dividerLight: '#495057',             // Medium dark gray from palette
 
         //
         // Elevation & Shadows - Dramatic depth system (Dark Mode)
@@ -411,11 +411,11 @@ export const darkTheme = {
         //
 
         border: {
-            default: '#38383A',
-            light: '#2A2A2A',
-            dark: '#48484A',
-            accent: '#5DC4DB',               // Light teal for visibility
-            accentLight: '#8DD9EA',
+            default: '#495057',              // Medium dark gray from palette
+            light: '#495057',                // Medium dark gray from palette
+            dark: '#495057',                 // Medium dark gray from palette
+            accent: '#FFFFFF',               // White for visibility
+            accentLight: '#FFFFFF',
             success: '#32D74B',
             warning: '#FF9F0A',
             error: '#FF453A',
@@ -426,12 +426,12 @@ export const darkTheme = {
         //
 
         header: {
-            background: Platform.select({ ios: '#18171C', default: '#212121' }),
-            tint: '#ffffff'
+            background: '#212529',            // Darkest from palette
+            tint: '#f8f9fa'                    // Lightest from palette
         },
         switch: {
             track: {
-                active: Platform.select({ ios: '#34C759', default: '#1976D2' }),
+                active: Platform.select({ ios: '#34C759', default: '#FFFFFF' }),
                 inactive: '#3a393f',
             },
             thumb: {
@@ -440,38 +440,38 @@ export const darkTheme = {
             },
         },
         groupped: {
-            background: Platform.select({ ios: '#1C1C1E', default: '#1e1e1e' }),
-            chevron: Platform.select({ ios: '#48484A', default: '#CAC4D0' }),
-            sectionTitle: Platform.select({ ios: '#8E8E93', default: '#CAC4D0' }),
+            background: '#212529',            // Darkest from palette
+            chevron: '#6c757d',               // Medium gray from palette
+            sectionTitle: '#adb5bd',          // Light gray from palette
         },
         fab: {
-            background: '#5DC4DB',               // Light teal for dark mode
-            backgroundPressed: '#2BACCC',        // Main teal when pressed
-            backgroundHover: '#8DD9EA',          // Even lighter on hover
-            icon: '#000000',                     // Dark icon on teal
+            background: '#FFFFFF',               // White for dark mode
+            backgroundPressed: '#FFFFFF',        // White when pressed
+            backgroundHover: '#FFFFFF',          // White on hover
+            icon: '#000000',                     // Dark icon on white
         },
         radio: {
-            active: '#5DC4DB',                   // Teal
+            active: '#FFFFFF',                   // White
             inactive: '#48484A',
-            dot: '#5DC4DB',                      // Teal
+            dot: '#FFFFFF',                      // White
         },
         modal: {
             border: 'rgba(255, 255, 255, 0.1)'
         },
         button: {
             primary: {
-                background: '#5DC4DB',           // Light teal
-                backgroundPressed: '#2BACCC',    // Main teal
-                backgroundHover: '#8DD9EA',      // Lighter teal
-                tint: '#000000',                 // Dark text on teal
+                background: '#FFFFFF',           // White
+                backgroundPressed: '#FFFFFF',    // White
+                backgroundHover: '#FFFFFF',      // White
+                tint: '#000000',                 // Dark text on white
                 disabled: '#48484A',
             },
             secondary: {
                 background: 'transparent',
-                backgroundPressed: 'rgba(93, 196, 219, 0.2)',
-                backgroundHover: 'rgba(93, 196, 219, 0.1)',
-                tint: '#5DC4DB',                 // Teal text
-                border: '#5DC4DB',               // Teal border
+                backgroundPressed: 'rgba(255, 255, 255, 0.2)',
+                backgroundHover: 'rgba(255, 255, 255, 0.1)',
+                tint: '#FFFFFF',                 // White text
+                border: '#FFFFFF',               // White border
             },
             tertiary: {
                 background: '#2C4A52',           // Dark teal background
@@ -480,12 +480,12 @@ export const darkTheme = {
             }
         },
         input: {
-            background: Platform.select({ ios: '#1C1C1E', default: '#303030' }),
-            backgroundFocused: '#262626',
-            text: '#FFFFFF',
-            placeholder: '#8E8E93',
-            border: '#38383A',
-            borderFocused: '#5DC4DB',            // Teal when focused
+            background: '#343a40',                // Dark gray from palette
+            backgroundFocused: '#495057',         // Medium dark gray from palette
+            text: '#f8f9fa',                      // Lightest from palette
+            placeholder: '#adb5bd',                // Light gray from palette
+            border: '#495057',                    // Medium dark gray from palette
+            borderFocused: '#FFFFFF',            // White when focused
             borderError: '#FF453A',
         },
 
@@ -495,7 +495,7 @@ export const darkTheme = {
 
         highlight: {
             teal: '#2C4A52',                     // Dark teal for backgrounds
-            tealStrong: '#5DC4DB',               // Strong teal
+            tealStrong: '#FFFFFF',               // White
             success: '#1A3A24',                  // Dark green
             warning: '#3A2A1A',                  // Dark orange
             error: '#3A1A1A',                    // Dark red
@@ -528,7 +528,7 @@ export const darkTheme = {
         // Permission mode colors
         permission: {
             default: '#8E8E93',
-            acceptEdits: '#0A84FF',
+            acceptEdits: '#FFFFFF',
             bypass: '#FF9F0A',
             plan: '#32D74B',
             readOnly: '#98989D',
@@ -547,8 +547,8 @@ export const darkTheme = {
                 text: '#FFFFFF',
             },
             allowAll: {
-                background: '#0A84FF',
-                text: '#FFFFFF',
+                background: '#FFFFFF',
+                text: '#212529',
             },
             inactive: {
                 background: '#2C2C2E',
@@ -589,14 +589,14 @@ export const darkTheme = {
         },
 
         // Message View colors
-        userMessageBackground: '#2C2C2E',
-        userMessageText: '#FFFFFF',
-        agentMessageText: '#FFFFFF',
-        agentEventText: '#8E8E93',
+        userMessageBackground: '#343a40',     // Dark gray from palette
+        userMessageText: '#f8f9fa',           // Lightest from palette
+        agentMessageText: '#f8f9fa',           // Lightest from palette
+        agentEventText: '#adb5bd',             // Light gray from palette
         // Tool call colors - distinct from user messages
-        toolCallBackground: Platform.select({ ios: '#1C1C1E', default: '#1A1A1A' }),  // Slightly different from user message background
-        toolCallHeaderBackground: Platform.select({ ios: '#242426', default: '#222222' }),  // Slightly lighter for header
-        toolCallBorder: '#5DC4DB',              // Teal accent border for left edge
+        toolCallBackground: '#343a40',         // Dark gray from palette
+        toolCallHeaderBackground: '#495057',   // Medium dark gray from palette
+        toolCallBorder: '#FFFFFF',              // White accent border for left edge
 
         // Code/Syntax colors (brighter for dark mode)
         syntaxKeyword: '#569CD6',

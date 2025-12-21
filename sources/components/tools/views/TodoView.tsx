@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
         textDecorationLine: 'line-through',
     },
     inProgressText: {
-        color: '#007AFF',
+        color: '#FFFFFF',
     },
     pendingText: {
         color: '#666',

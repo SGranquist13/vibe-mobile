@@ -56,8 +56,8 @@ export const ChatHeaderView: React.FC<ChatHeaderViewProps> = ({
                 >
                     <LinearGradient
                         colors={theme.dark
-                            ? ['rgba(18, 18, 20, 0.95)', 'rgba(28, 28, 30, 0.98)']
-                            : ['rgba(255, 255, 255, 0.95)', 'rgba(250, 250, 252, 0.98)']
+                            ? ['rgba(33, 37, 41, 0.95)', 'rgba(52, 58, 64, 0.98)']
+                            : ['rgba(255, 255, 255, 0.95)', 'rgba(248, 249, 250, 0.98)']
                         }
                         start={{ x: 0, y: 0 }}
                         end={{ x: 0, y: 1 }}
@@ -67,8 +67,8 @@ export const ChatHeaderView: React.FC<ChatHeaderViewProps> = ({
             ) : (
                 <LinearGradient
                     colors={theme.dark
-                        ? ['rgba(18, 18, 20, 0.98)', 'rgba(28, 28, 30, 0.98)']
-                        : ['rgba(255, 255, 255, 0.98)', 'rgba(250, 250, 252, 0.98)']
+                        ? ['rgba(33, 37, 41, 0.98)', 'rgba(52, 58, 64, 0.98)']
+                        : ['rgba(255, 255, 255, 0.98)', 'rgba(248, 249, 250, 0.98)']
                     }
                     start={{ x: 0, y: 0 }}
                     end={{ x: 0, y: 1 }}
@@ -144,18 +144,18 @@ const styles = StyleSheet.create({
         ...Platform.select({
             ios: {
                 shadowColor: '#000000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 8,
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.05,
+                shadowRadius: 3,
             },
             android: {
-                elevation: 4,
+                elevation: 2,
             },
             default: {
                 shadowColor: '#000000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 8,
+                shadowOffset: { width: 0, height: 1 },
+                shadowOpacity: 0.05,
+                shadowRadius: 3,
             },
         }),
     },

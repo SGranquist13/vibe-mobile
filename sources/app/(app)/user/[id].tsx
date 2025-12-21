@@ -94,7 +94,7 @@ export default function UserProfileScreen() {
     if (isLoading) {
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#007AFF" />
+                <ActivityIndicator size="large" color={theme.colors.brand.primary} />
             </View>
         );
     }
@@ -149,7 +149,7 @@ export default function UserProfileScreen() {
             default:
                 return [{
                     title: t('friends.requestFriendship'),
-                    icon: <Ionicons name="person-add-outline" size={29} color="#007AFF" />,
+                    icon: <Ionicons name="person-add-outline" size={29} color={theme.colors.brand.primary} />,
                     onPress: addFriend,
                     loading: addingFriend,
                 }];

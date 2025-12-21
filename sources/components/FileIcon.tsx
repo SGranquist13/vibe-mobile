@@ -10,7 +10,7 @@ interface FileIconProps {
 }
 
 const lightColorTheme: SetiTheme = {
-    blue: '#268bd2',
+    blue: '#FFFFFF',
     grey: '#6b7280',
     'grey-light': '#9ca3af',
     green: '#059669',
@@ -24,7 +24,7 @@ const lightColorTheme: SetiTheme = {
 };
 
 const darkColorTheme: SetiTheme = {
-    blue: '#268bd2',
+    blue: '#FFFFFF',
     grey: '#eee',
     'grey-light': '#839496',
     green: '#4bae4f',

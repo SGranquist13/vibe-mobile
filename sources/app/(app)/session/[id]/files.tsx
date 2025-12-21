@@ -115,7 +115,7 @@ export default function FilesScreen() {
                 statusIcon = "diff-removed";
                 break;
             case 'renamed':
-                statusColor = "#007AFF";
+                statusColor = theme.colors.brand.primary;
                 statusIcon = "arrow-right";
                 break;
             case 'untracked':
@@ -148,7 +148,7 @@ export default function FilesScreen() {
 
     const renderFileIconForSearch = (file: FileItem) => {
         if (file.fileType === 'folder') {
-            return <Octicons name="file-directory" size={29} color="#007AFF" />;
+            return <Octicons name="file-directory" size={29} color={theme.colors.brand.primary} />;
         }
         
         return <FileIcon fileName={file.fileName} size={29} />;
